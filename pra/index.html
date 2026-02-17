@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aether Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ---------------- GLOBAL SYSTEM ---------------- */
+
+:root{
+--bg:#f6f7fb;
+--card:#ffffff;
+--accent:#6366f1;
+--accent2:#22c55e;
+--text:#111827;
+--muted:#6b7280;
+--radius:22px;
+--shadow:0 20px 60px rgba(0,0,0,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* ---------------- NAV ---------------- */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+backdrop-filter:blur(14px);
+background:rgba(255,255,255,.65);
+z-index:1000;
+border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.logo{
+font-weight:800;
+font-size:22px;
+background:linear-gradient(90deg,#6366f1,#22c55e);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+nav a{
+margin-left:28px;
+text-decoration:none;
+color:var(--muted);
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{color:black}
+
+/* ---------------- HERO ---------------- */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:140px 20px 60px;
+background:
+radial-gradient(circle at 20% 20%,#c7d2fe 0%,transparent 40%),
+radial-gradient(circle at 80% 60%,#bbf7d0 0%,transparent 40%);
+}
+
+.hero h1{
+font-size:clamp(2.5rem,6vw,5rem);
+font-weight:800;
+letter-spacing:-1px;
+margin-bottom:20px;
+}
+
+.hero span{
+background:linear-gradient(90deg,#6366f1,#22c55e);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+max-width:600px;
+color:var(--muted);
+font-size:clamp(1rem,1.5vw,1.2rem);
+}
+
+.btn{
+margin-top:35px;
+padding:16px 42px;
+border-radius:50px;
+border:none;
+font-weight:700;
+background:linear-gradient(90deg,#6366f1,#22c55e);
+color:white;
+cursor:pointer;
+box-shadow:var(--shadow);
+transition:.4s;
+}
+
+.btn:hover{
+transform:translateY(-4px) scale(1.04);
+}
+
+/* ---------------- SECTION ---------------- */
+
+section{
+padding:120px 8%;
+}
+
+.title{
+text-align:center;
+font-size:clamp(2rem,3vw,2.8rem);
+margin-bottom:70px;
+font-weight:800;
+}
+
+/* ---------------- GRID ---------------- */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:40px;
+}
+
+/* ---------------- CARD ---------------- */
+
+.card{
+background:var(--card);
+border-radius:var(--radius);
+padding:18px;
+box-shadow:var(--shadow);
+transition:.5s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,transparent,rgba(99,102,241,.15),transparent);
+opacity:0;
+transition:.5s;
+}
+
+.card:hover::before{opacity:1}
+
+.card:hover{
+transform:translateY(-12px) rotateX(4deg);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:16px;
+margin-bottom:15px;
+}
+
+.price{
+font-weight:800;
+margin:10px 0;
+color:var(--accent);
+}
+
+.buy{
+width:100%;
+padding:13px;
+border:none;
+border-radius:40px;
+background:black;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.buy:hover{background:var(--accent)}
+
+/* ---------------- FEATURE STRIP ---------------- */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px;
+text-align:center;
+}
+
+.feature{
+padding:30px;
+border-radius:var(--radius);
+background:white;
+box-shadow:var(--shadow);
+}
+
+.feature h4{
+margin-bottom:10px;
+}
+
+/* ---------------- PARALLAX BANNER ---------------- */
+
+.banner{
+margin:120px 0;
+padding:100px 40px;
+border-radius:var(--radius);
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("https://source.unsplash.com/1600x900/?fashion,luxury");
+background-size:cover;
+background-attachment:fixed;
+color:white;
+text-align:center;
+}
+
+.banner h2{
+font-size:clamp(2rem,4vw,3.5rem);
+margin-bottom:20px;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer{
+padding:80px 20px;
+text-align:center;
+color:var(--muted);
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media(max-width:700px){
+
+nav{
+flex-direction:column;
+gap:14px;
+}
+
+.banner{
+background-attachment:scroll;
+padding:70px 20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Aether</div>
+<div>
+<a href="#">Home</a>
+<a href="#shop">Shop</a>
+<a href="#features">Features</a>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+<h1>Experience <span>Premium Shopping</span></h1>
+<p>Ultra-modern ecommerce interface crafted with elegant visuals, motion, and precision layout.</p>
+<button class="btn" onclick="scrollShop()">Shop Collection</button>
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="shop">
+<h2 class="title">Featured Collection</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://source.unsplash.com/500x400/?headphones,luxury">
+<h3>Pro Headphones</h3>
+<div class="price">$199</div>
+<button class="buy">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/500x400/?watch,modern">
+<h3>Smart Watch</h3>
+<div class="price">$249</div>
+<button class="buy">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/500x400/?sneakers,clean">
+<h3>Premium Sneakers</h3>
+<div class="price">$179</div>
+<button class="buy">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/500x400/?camera,professional">
+<h3>Camera Pro</h3>
+<div class="price">$899</div>
+<button class="buy">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- PARALLAX -->
+
+<div class="banner">
+<h2>Luxury Sale 50% Off</h2>
+<button class="btn">Explore Deals</button>
+</div>
+
+<!-- FEATURES -->
+
+<section id="features">
+<h2 class="title">Why Choose Us</h2>
+
+<div class="features">
+
+<div class="feature">
+<h4>Fast Delivery</h4>
+<p>Express worldwide shipping</p>
+</div>
+
+<div class="feature">
+<h4>Premium Quality</h4>
+<p>Handpicked products</p>
+</div>
+
+<div class="feature">
+<h4>Secure Payment</h4>
+<p>100% safe checkout</p>
+</div>
+
+<div class="feature">
+<h4>24/7 Support</h4>
+<p>Always here for you</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Aether Store — Premium Experience
+</footer>
+
+<script>
+function scrollShop(){
+document.querySelector("#shop").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
